@@ -1,0 +1,10 @@
+{
+  "author": "Kolesnikov Alexander",
+  "dependencies": {
+    "node-telegram-bot-api": "^0.67.0",
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "start": "nodemon app.js"
+  }
+}
