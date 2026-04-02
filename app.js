@@ -8,3 +8,22 @@ bot.onText(/\/start/, (msg) => {
   const chatId = msg.chat.id;
   bot.sendMessage(chatId, 'Привет, октагон!');
 });
+
+bot.onText(/\/help/, (msg) => {
+    const chatId = msg.chat.id;
+    const helpText = `Список команд:\n` +
+                     `/site - отправляет ссылку на сайт Октагона\n` +
+                     `/creator - отправляет информацию о создателе бота`;
+    
+    bot.sendMessage(chatId, helpText);
+});
+
+bot.onText(/\/site/, (msg) => {
+    const chatId = msg.chat.id;
+    bot.sendMessage(chatId, 'Сайт Октагона: https://octagon-students.ru/');
+});
+
+bot.onText(/\/creator/, (msg) => {
+    const chatId = msg.chat.id;
+    bot.sendMessage(chatId, 'Создатель бота: Колесников Александр Сергеевич');
+});
