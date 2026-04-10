@@ -2,6 +2,7 @@
   "author": "Kolesnikov Alexander",
   "dependencies": {
     "https-proxy-agent": "^9.0.0",
+    "mysql2": "^3.21.1",
     "node-telegram-bot-api": "^0.67.0",
     "nodemon": "^3.1.14",
     "socks-proxy-agent": "^10.0.0"
