@@ -18,7 +18,9 @@ bot.onText(/\/help/, (msg) => {
                      `/creator - отправляет информацию о создателе бота\n` +
                      `/randomItem - получить случайную запись\n` +
                      `/deleteItem id - удалить запись по id\n` +
-                     `/getItemByID id - получить запись по id`;
+                     `/getItemByID id - получить запись по id\n` +
+                     `!qr ссылка - получить qr-код\n` +
+                     `!webscr ссылка - получить скриншот сайта`;
     
     bot.sendMessage(chatId, helpText);
 });
@@ -152,4 +154,34 @@ bot.onText(/\/getItemByID(\s+\d+)?/, (msg, match) => {
             console.log(err.message);
             bot.sendMessage(chatId, 'Ошибка при получении предмета');
         });
+});
+
+// 8 - qr
+
+bot.onText(/^\!qr/, function(msg) {
+  console.log(msg);
+
+  var data = msg.text.substring(3).trim();
+
+  var imageqr = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + data;
+  
+bot.sendMessage(msg.chat.id, "[✏️](" + imageqr + ")Qr-код сайта: " + data,{parse_mode : "Markdown"});
+});
+
+// 9 - скрин
+
+bot.onText(/^\!webscr/, function(msg) {
+
+  console.log(msg);
+
+  var url = msg.text.substring(8).trim();
+
+  if (!url) {
+    bot.sendMessage(msg.chat.id, "Введите текст", {parse_mode: "Markdown"});
+    return;
+  }
+
+  var image = "https://api.letsvalidate.com/v1/thumbs/?url=" + url + "&width=1280&height=720";
+
+bot.sendMessage(msg.chat.id, "[📷](" + image + ") Скриншот сайта: " + url,{parse_mode : "Markdown"});
 });
